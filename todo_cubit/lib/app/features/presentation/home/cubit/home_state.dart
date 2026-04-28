@@ -1,3 +1,4 @@
+
 import 'package:equatable/equatable.dart';
 import 'package:todo_cubit/app/features/data/models/todo_model.dart';
 
@@ -14,12 +15,14 @@ class HomeState extends Equatable {
   final TodoStatus selectedStatus;
   final DateTime selectedDay;
   final DateTime focusedDay;
+  final bool isDone;
 
    HomeState({
     this.status = HomeStatus.initial,
     this.errorMessage = '',
     this.user,
     this.todos = const [],
+    this.isDone = false,
     this.selectedStatus = TodoStatus.canWait,
     DateTime? selectedDay,
     DateTime? focusedDay
@@ -33,6 +36,7 @@ class HomeState extends Equatable {
     List<TodoModel>? todos,
     DateTime? selectedDay,
     DateTime? focusedDay,
+    bool? isDone,
 
   }) {
     return HomeState(
@@ -42,7 +46,8 @@ class HomeState extends Equatable {
       todos: todos ?? this.todos,
       selectedStatus: selectedStatus ?? this.selectedStatus,
       selectedDay: selectedDay ?? this.selectedDay,
-      focusedDay: focusedDay ?? this.focusedDay
+      focusedDay: focusedDay ?? this.focusedDay,
+      isDone: isDone ?? this.isDone
     );
   }
 
@@ -55,5 +60,6 @@ class HomeState extends Equatable {
     selectedStatus,
     selectedDay,
     focusedDay,
+    isDone
   ];
 }

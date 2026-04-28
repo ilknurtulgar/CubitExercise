@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:todo_cubit/app/features/presentation/home/cubit/home_cubit.dart';
 
 import '../../../../common/widgets/textstyles/app_text.dart';
 import '../../../data/models/todo_model.dart';
@@ -13,6 +15,7 @@ class TodoCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
+      margin: EdgeInsets.all(5),
       padding: EdgeInsets.all(10),
       decoration: BoxDecoration(
         border: Border.all(color: Colors.grey,width: 0.5),
@@ -20,7 +23,11 @@ class TodoCard extends StatelessWidget {
       ),
       child: Row(
         children: [
-          IconButton(onPressed: (){},
+          IconButton(
+          padding: EdgeInsets.all(5),
+        onPressed: (){
+          context.read<HomeCubit>().updateIsDone(!todo.isDone);
+        },
       icon: Icon(Icons.circle_outlined)),
         Expanded(child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,  

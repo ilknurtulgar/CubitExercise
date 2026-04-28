@@ -36,7 +36,7 @@ class TodoModel {
     return TodoModel(
       id: map['id'],
       createdAt: (map['createdAt'] as Timestamp).toDate(),
-      isDone: map['isDone'],
+      isDone: map['isDone'] ?? false,
       status: TodoStatus.values.firstWhere(
         (e) => e.name == map['status'],
         orElse: () => TodoStatus.canWait,

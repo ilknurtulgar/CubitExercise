@@ -45,7 +45,10 @@ class TodoDatasource {
   }
 
   Future<void> updateIsDone(String uid, bool isDone)async{
-      await _store.collection(AppStrings.userPath).doc(uid).update({
+      await _store.collection(AppStrings.userPath)
+      .doc(uid)
+      .collection(AppStrings.todoPath)
+      .update({
         'isDone' : isDone,
       });
   }

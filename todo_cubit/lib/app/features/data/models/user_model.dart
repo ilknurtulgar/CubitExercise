@@ -4,7 +4,6 @@ class UserModel {
   final String email;
   final String? profileImage;
   final bool darkMode;
-  final bool isDone;
 
   UserModel({
     required this.id,
@@ -12,7 +11,6 @@ class UserModel {
     required this.email,
     this.darkMode = false,
     this.profileImage,
-    this.isDone = false,
   });
 
   //firestore göndermek için
@@ -23,7 +21,6 @@ class UserModel {
       'email': email,
       'profileImage': profileImage,
       'darkMode': darkMode,
-      'isDone': isDone,
     };
   }
 
@@ -35,7 +32,6 @@ class UserModel {
       email: map['email'],
       profileImage: map['profileImage'],
       darkMode: map['darkMode'] ?? false,
-      isDone: map['isDone']
     );
   }
 }

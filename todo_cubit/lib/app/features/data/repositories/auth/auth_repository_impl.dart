@@ -90,8 +90,9 @@ class AuthRepositoryImpl implements AuthRepository {
     try {
       final data = await _authDatasource.getUserData(uid);
       if (data != null) {
-        return Result.success(data: UserModel.fromMap(data));
+        return Result.success(data: UserModel.fromMap(data), message: "successim");
       }
+
       return Result.error(AppStrings.noUserInfo);
     } catch (e) {
       return Result.error(e.toString());

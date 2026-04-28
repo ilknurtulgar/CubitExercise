@@ -37,7 +37,6 @@ class SignInCubit extends Cubit<SignInState> {
 
     if (result.success) {
       final user = FirebaseAuth.instance.currentUser;
-  
       if (user != null && !user.emailVerified) {
         emit(
           state.copyWith(

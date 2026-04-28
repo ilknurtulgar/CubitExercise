@@ -65,6 +65,4 @@ class AuthDatasource {
       'darkMode': isDark,
     });
   }
-
-  
 }

@@ -23,7 +23,6 @@ class AuthCubit extends Cubit<AuthStatus> {
     final result = await _authRepository.signOut();
     if (result.success) {
       emit(AuthStatus.unauthenticated);
-      debugPrint("true");
     } else {
       emit(AuthStatus.authenticated);
       debugPrint("error: ${result.message}");

@@ -1,4 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:todo_cubit/app/common/constants/app_strings.dart';
 import 'package:todo_cubit/app/common/enum/todo_status.dart';
@@ -17,6 +18,8 @@ class HomeCubit extends Cubit<HomeState> {
     emit(state.copyWith(status: HomeStatus.loading));
 
     final uid = FirebaseAuth.instance.currentUser?.uid;
+
+
     if (uid == null) {
       emit(
         state.copyWith(
@@ -70,6 +73,15 @@ class HomeCubit extends Cubit<HomeState> {
       emit(
         state.copyWith(status: HomeStatus.error, errorMessage: result.message),
       );
+    }
+  }
+
+  void updateIsDone(bool value)async {
+    emit(state.copyWith(isDone: value));
+    final result = await _todoRepository.updateIsDone(value);
+    debugPrint("isDone: ${state.isDone}");
+    if(!result.success){
+      debugPrint("homecubit: ${result.message}");
     }
   }
 }
